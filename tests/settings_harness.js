@@ -1,0 +1,33 @@
+// Node harness: runs static/app.js against mocked canvas/chart and checks that each visibility flag is independent.
+const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../static/js/'+f,'utf8');
+const js=rd('common.js')+'\n'+rd('workspace.js').replace(/\(async\(\)=>\{applyS\(\);[\s\S]*$/,'')+'\n'+rd('settings.js')+'\n'+rd('journal.js').replace(/\nrenderJ\(\);\s*$/,'');
+const calls={fill:0,stroke:0,text:[]};const ctx={setTransform(){},clearRect(){},beginPath(){},rect(){},clip(){},save(){},restore(){},moveTo(){},lineTo(){},stroke(){calls.stroke++},fillRect(){calls.fill++},fillText(t){calls.text.push(t)},strokeRect(){},arc(){},fill(){},setLineDash(){}};
+const el=()=>new Proxy(function(){},{get:(t,k)=>k==='getContext'?()=>ctx:k==='clientWidth'?900:k==='clientHeight'?400:k==='style'?{}:k==='dataset'?{}:k==='addEventListener'?()=>{}:k==='classList'?{toggle(){},remove(){},add(){}}:k==='value'?'100':(()=>el()),set:()=>true,apply:()=>el()});
+global.document={getElementById:()=>el(),querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){}};global.sessionStorage={getItem:()=>null,setItem(){}};global.matchMedia=()=>({matches:true});global.window=global;global.devicePixelRatio=1;global.addEventListener=()=>{};global.requestAnimationFrame=()=>{};
+const store={};global.localStorage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+global.LightweightCharts={createChart:()=>({addHistogramSeries:()=>({setData(){},update(){}}),addLineSeries:()=>({applyOptions(){},setData(){},update(){}}),addCandlestickSeries:()=>({applyOptions(){},setData(){},update(){},priceToCoordinate:p=>400-(p-1)*1500,coordinateToPrice:()=>1}),timeScale:()=>({logicalToCoordinate:l=>l*3,coordinateToLogical:x=>x/3,fitContent(){},height:()=>26,applyOptions(){}}),priceScale:()=>({width:()=>60,applyOptions(){}}),applyOptions(){},subscribeCrosshairMove(){}})};
+let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL',m)}else console.log('ok  ',m)};
+eval(js+`;
+const n=288*60,t=[],o=[];for(let i=0;i<n;i++){t.push(1704067200+i*300);o.push(1.1+Math.sin(i/40)*.01)}
+setData({t,o,h:o.map(x=>x+.001),l:o.map(x=>x-.001),c:o,sym:'X'});aggr();compSess();cur=B.t.length-1;render(true);
+const run=()=>{calls.fill=calls.stroke=0;calls.text=[];paint0();return{f:calls.fill,s:calls.stroke,t:calls.text.join('|')}};
+const only=()=>{S.sessions.forEach((s,i)=>{if(i)s.on=false});S.sessions[0].mid.on=false;S.sessions[0].label.on=false;S.sessions[0].high.on=true;S.sessions[0].low.on=true;S.sessions[0].high.ext=false;S.sessions[0].low.ext=false};
+ok(SI.every(r=>r.length>50),'sessions computed for all 3 (IST, London, NY w/ DST)');
+only();const base=run();ok(base.f>0&&base.s>0,'asia: background + lines draw');
+S.sessions[0].bg.on=false;let r=run();ok(r.f===0&&r.s===base.s,'background off keeps high+low lines');S.sessions[0].bg.on=true;
+S.sessions[0].high.on=false;r=run();ok(r.s*2===base.s&&r.f===base.f,'high off keeps low line and background');S.sessions[0].high.on=true;
+S.sessions[0].low.on=false;r=run();ok(r.s*2===base.s,'low off keeps high line');S.sessions[0].low.on=true;
+S.sessions[0].label.on=true;r=run();ok(r.t.includes('Asia'),'name label shows');S.sessions[0].label.on=false;r=run();ok(!r.t.includes('Asia')&&r.f===base.f,'label off keeps shading');
+S.sessions[0].range.on=true;r=run();ok(/ R 0\\./.test(r.t),'range label independent of name');S.sessions[0].range.on=false;
+S.sessions[0].mid.on=true;r=run();ok(r.s>base.s,'midpoint on adds a line');S.sessions[0].mid.on=false;
+S.sessions[0].on=false;r=run();ok(r.f===0&&r.s===0,'session disabled hides everything');S.sessions[0].on=true;r=run();ok(r.f===base.f&&r.s===base.s,'re-enable restores exactly');
+const hz=off('Europe/London',Date.UTC(2024,6,1)/1000),wz=off('Europe/London',Date.UTC(2024,0,1)/1000);ok(hz===3600&&wz===0,'London DST handled by Intl');
+bulk('sessions','0');ok(S.sessions.every(s=>!s.on&&!s.bg.on&&!s.high.on),'bulk None applies to sessions only');ok(S.chart.gridV===true,'bulk did not touch chart section');
+bulk('sessions','r');ok(S.sessions[0].bg.on&&S.sessions.length===3,'reset restores defaults');
+S.drawings.rect=false;ok(!S.drawings.rect&&S.drawings.trend&&S.drawings.fib&&S.drawings.brush,'drawing types toggle independently');ok(pipSize()===1e-4&&riskVal()===100,'pip size auto + risk parsing');$('risk').value='1%';
+ALL=[{id:1,ds:'a',sym:'EURUSD',sess:'London',st:'closed',dir:1,t0:1704067200,t1:1704070800,entry:1.1,sl:1.09,tp:1.12,exit:1.12,risk:100,pnl:200,r:2,strat:'FVG',notes:'<b>x</b>',mist:''},{id:2,ds:'a',sym:'EURUSD',sess:'Asia',st:'closed',dir:-1,t0:1704153600,t1:1704157200,entry:1.1,sl:1.11,tp:0,exit:1.11,risk:100,pnl:-100,r:-1,strat:'FVG',notes:'',mist:''}];
+let thrown=null;try{drawJ()}catch(e){thrown=e}ok(!thrown,'journal renders closed trades');const st2=stats(ALL);ok(st2.eq===100&&st2.W.length===1&&st2.dd===100&&Math.abs(st2.gw/st2.gl-2)<1e-9,'stats: net, wins, drawdown, profit factor from real trades');
+ok(stats([]).eq===0&&stats([]).gl===0,'stats handles zero trades');
+saveS();ok(JSON.parse(store['btp.settings.v1']).drawings.rect===false,'settings persisted');
+const re=mergeS(DEF(),JSON.parse(store['btp.settings.v1']));ok(re.drawings.rect===false&&re.sessions.length===3,'settings reload from storage');
+`);process.exit(fails?1:0);

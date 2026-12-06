@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Workspace{% endblock %}
+{% block hdr %}<button id="imp" class="pri">Import data</button>
+<div class="sym"><b id="symn">No data</b><small id="symi">Import a CSV to begin</small></div><span class="sp"></span>
+<button id="fs" title="Fullscreen">⛶</button>{% endblock %}
+{% block main %}
+<div id="tb"><div class="tfwrap"><div class="seg" id="tfb"></div><div id="tfm" class="pop-menu"></div></div><span class="vsep"></span><aside id="left"></aside><span class="vsep"></span>
+<div class="tfwrap"><button id="indb">Indicators ▾</button><div id="indm" class="pop-menu"></div></div><button id="logb" title="Logarithmic price scale">Log</button>
+<button id="shot" title="Save chart as image" aria-label="Save chart as image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+<div id="main"><div id="cw"><div id="ch"></div><canvas id="ov"></canvas><div id="ohlc"></div><div id="wm"></div>
+<div id="zoom" class="float"><button id="zi" title="Zoom in (+)" aria-label="Zoom in">+</button><button id="zo" title="Zoom out (−)" aria-label="Zoom out">−</button><button id="zr" title="Reset chart view" aria-label="Reset chart view"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1"/><path d="M2.5 2.5v3h3"/></svg></button></div>
+<div id="ord" class="float"><div class="oh"><b>Order</b><button id="omin" title="Collapse order panel" aria-label="Collapse order panel">▾</button></div><label>Risk ($ or %)<input id="risk" value="100"></label><label>Stop loss<input id="sl" placeholder="auto"></label><label>Take profit<input id="tp" placeholder="auto"></label><label style="grid-column:span 3">Setup<input id="strat" value="Main"></label><div class="b"><button id="buy">BUY</button><button id="sell">SELL</button></div><div id="pv"></div></div>
+<div id="pop" class="float"><input type="color" id="pc" title="Line color"><input type="color" id="pf" title="Fill color"><label>Opacity <input type="range" id="pa" min="0" max="1" step=".05" style="width:90px"></label><select id="pw"><option>1<option>2<option>3<option>4</select><select id="pls"><option value="s">Solid<option value="d">Dashed<option value="o">Dotted</select><input id="ptx" size="12" placeholder="Text"><button id="take" class="pri">Take trade</button><button id="pd">🗑</button></div>
+
+<div id="rep" class="float"><button id="arm">✂ Select start</button><button id="pp" title="Back one bar (←)">⏴</button><button id="pl" title="Play (Space)">▶</button><button id="pn" title="Next bar (→)">⏵</button><select id="sp"><option value="1">1x<option value="2">2x<option value="3">3x<option value="5">5x<option value="10">10x</select><input type="range" id="prog" min="0" max="0" value="0" style="width:150px"><span id="pt"></span><button id="exit">Live ⏭</button></div>
+<div id="empty"><h2>Import your historical data</h2><span>CSV with Date, Time, Open, High, Low, Close — any timeframe, any pair.</span><button id="imp2" class="pri">⬆ Import CSV</button></div></div></div>
+<div id="rng"><div class="seg" id="rb"></div><input type="datetime-local" id="gt"><button id="go">Go to</button><button data-n="-86400">‹ Day</button><button data-n="86400">Day ›</button><button data-n="-604800">‹ Week</button><button data-n="604800">Week ›</button><span class="sp"></span><span id="clk"></span></div>
+<div id="botbar"><div class="seg" id="tabs"><button data-tab="pos">Positions</button><button data-tab="st">Statistics</button></div><span class="sp"></span><button id="hb">Hide ▾</button></div>
+<div id="bot"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/vendor/lw.js"></script><script src="/static/js/workspace.js"></script>{% endblock %}

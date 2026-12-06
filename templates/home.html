@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero"><i class="blob b1"></i><i class="blob b2"></i><div class="hc"><h2 id="hello">Welcome back</h2><p>Your offline backtesting workstation. Import your own data, replay the market candle by candle, and review every trade.</p>
+<div class="row"><a class="btn pri" href="/workspace" data-nav>Open workspace</a><button class="btn" data-imp>Import data</button><a class="btn" href="{{ repo }}" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a></div></div>
+<svg class="art" viewBox="0 0 220 120" fill="none" stroke-linecap="round"><g stroke="#fff" stroke-opacity=".6" stroke-width="3"><path d="M20 90V60M20 40V28M50 100V70M50 52V36M80 82V56M80 44V20M110 70V50M110 36V16M140 60V38M140 26V12M170 66V44M170 28V14M200 50V30M200 18V8"/></g><rect x="14" y="60" width="12" height="30" rx="3"/><rect x="44" y="52" width="12" height="18" rx="3" class="lt"/><rect x="74" y="44" width="12" height="38" rx="3"/><rect x="104" y="36" width="12" height="34" rx="3"/><rect x="134" y="38" width="12" height="22" rx="3" class="lt"/><rect x="164" y="44" width="12" height="22" rx="3"/><rect x="194" y="30" width="12" height="20" rx="3"/></svg></section>
+<div class="cells" id="hstats"></div>
+<div class="grid2"><div class="card"><h3>Quick start</h3><ol id="qs" class="steps"></ol></div><div class="card"><h3>Recent datasets</h3><div id="rd"></div></div></div>
+<div class="card"><h3>Recent trades</h3><div id="rt"></div></div>
+<h3 class="sec">What you get</h3>
+<div class="feats"><div style="--c:#7c3aed"><b>Candle replay</b><span>Step through history with no future candles visible.</span></div><div style="--c:#0891b2"><b>Sessions</b><span>Asia, London, New York with their own timezones.</span></div><div style="--c:#f59e0b"><b>Drawing tools</b><span>Zones, lines, Fibonacci, long and short positions.</span></div><div style="--c:#10b981"><b>Simulated trades</b><span>Risk-based sizing, SL/TP, break-even, partials.</span></div><div style="--c:#ec4899"><b>Journal</b><span>Notes, mistakes and a chart snapshot per trade.</span></div><div style="--c:#2563eb"><b>Analytics</b><span>Equity curve, drawdown, win rate, R-multiples.</span></div></div>
+<section class="card oss"><div><h3>Open source and made to be improved</h3><p>Backtest Pro is built in the open. Fork it, fix a bug, add an indicator, or improve the docs. Every contribution helps traders who cannot pay for backtesting software.</p>
+<ol class="mini"><li>Fork the repository and run it locally</li><li>Make your change and run the tests</li><li>Open a pull request</li></ol></div>
+<div class="row"><a class="btn pri" href="{{ repo }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a><a class="btn" href="{{ repo }}/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue</a><a class="btn" href="{{ repo }}" target="_blank" rel="noopener noreferrer">★ Star</a></div></section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/home.js"></script>{% endblock %}
