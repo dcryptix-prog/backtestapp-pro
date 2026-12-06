@@ -19,12 +19,12 @@ ICONS = {k: _ICON % v for k, v in {
     "sliders": '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
     "heart": '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21l7.1-6.6 1.7-1.7a5 5 0 0 0 0-7.1z"/>',
     "chevron": '<path d="M15 6l-6 6 6 6"/>'}.items()}
-app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024  # reject oversized uploads
+app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024  
 DATA = "data"
-REPO = os.environ.get("BTP_REPO_URL", "https://github.com/YOUR_USERNAME/backtest-pro")  # set this to your repository
+REPO = os.environ.get("BTP_REPO_URL", "https://github.com/dcryptix-prog/backtestapp-pro")  
 VERSION = "1.1.0"
 ID = re.compile(r"^[a-f0-9]{12}$")
-EDITABLE = {"notes", "mist", "strat", "q"}  # journal fields that can be patched
+EDITABLE = {"notes", "mist", "strat", "q"}  
 
 
 def path(*p):
@@ -88,7 +88,7 @@ def parse_csv(f, offset_h, dayfirst):
 def security_headers(r):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "no-referrer"
-    r.headers["Cache-Control"] = "no-cache"  # always pick up the latest files after an update
+    r.headers["Cache-Control"] = "no-cache"  
     return r
 
 
