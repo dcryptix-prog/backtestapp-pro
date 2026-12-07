@@ -13,7 +13,9 @@ Tests: `pip install pytest && python -m pytest tests && node tests/settings_harn
 
 ## CSV format
 Header row with Date, Time (or one combined timestamp/datetime column), Open, High, Low, Close; Volume optional. Separator is auto-detected.
-Set "Data timezone" to the UTC offset your file was exported in. Rows with invalid numbers or High < Low are skipped; duplicate timestamps keep the last row; gaps are counted. The import summary shows all counts.
+Set "Data timezone" to the UTC offset your file was exported in. Rows with invalid numbers or High < Low are skipped; duplicate timestamps keep the last row; gaps are counted. The import summary shows all counts. 
+
+if you dont know how to download csv data watch this video : https://youtu.be/YYErUpX-VUA
 
 ## Pages (each is its own URL, template and script)
 | URL | Template | Script | What it does |
